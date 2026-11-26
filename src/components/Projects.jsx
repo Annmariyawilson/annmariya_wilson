@@ -10,6 +10,7 @@ const Projects = () => {
 
   const categories = [
     { label: 'All Projects', value: 'all' },
+    { label: 'AI Based', value: 'ai' },
     { label: 'E-Commerce', value: 'e-commerce' },
     { label: 'Corporate & Services', value: 'corporate' },
     { label: 'Institutional & EdTech', value: 'institutional' },
@@ -19,14 +20,17 @@ const Projects = () => {
 
   const filteredProjects = projects.filter((proj) => {
     if (filter === 'all') return true;
+    if (filter === 'ai') {
+      return proj.category.toLowerCase().startsWith('ai') || proj.id.includes('ai-interview') || proj.id.includes('chatcv') || proj.id.includes('ambition');
+    }
     if (filter === 'e-commerce') {
       return proj.category.toLowerCase().includes('e-commerce') || proj.id.includes('salmara') || proj.id.includes('amila');
     }
     if (filter === 'corporate') {
-      return proj.category.toLowerCase().includes('corporate') || proj.category.toLowerCase().includes('saas') || proj.category.toLowerCase().includes('fintech') || proj.id.includes('chillmaster') || proj.id.includes('kalangara') || proj.id.includes('phoenix') || proj.id.includes('zyvest');
+      return proj.category.toLowerCase().includes('corporate') || proj.category.toLowerCase().includes('saas') || proj.category.toLowerCase().includes('fintech') || proj.id.includes('chillmaster') || proj.id.includes('kalangara') || proj.id.includes('mindbees') || proj.id.includes('wpcaps') || proj.id.includes('phoenix') || proj.id.includes('zyvest');
     }
     if (filter === 'institutional') {
-      return proj.category.toLowerCase().includes('institutional') || proj.category.toLowerCase().includes('edtech') || proj.id.includes('holycross') || proj.id.includes('trade');
+      return proj.category.toLowerCase().includes('institutional') || proj.category.toLowerCase().includes('edtech') || proj.id.includes('holycross') || proj.id.includes('trade') || proj.id.includes('scaleup') || proj.id.includes('form-and-field');
     }
     if (filter === 'food') {
       return proj.category.toLowerCase().includes('food') || proj.category.toLowerCase().includes('travel') || proj.id.includes('choco') || proj.id.includes('day-off');
@@ -44,14 +48,25 @@ const Projects = () => {
           <div>
             <SectionHeader 
               title="Featured Projects" 
-              subtitle="Live commercial web applications, e-commerce storefronts, and SaaS platforms built with modern full-stack technologies."
+              subtitle="AI-powered platforms, live commercial web applications, e-commerce storefronts, and SaaS platforms built with modern full-stack technologies."
               alignment="left"
               tag="Selected Work"
               Icon={Sparkles}
             />
           </div>
 
-
+          <div className="filter-controls" role="tablist" aria-label="Filter projects by category">
+            {categories.map((cat) => (
+              <button
+                key={cat.value}
+                type="button"
+                className={`filter-btn ${filter === cat.value ? 'active' : ''}`}
+                onClick={() => setFilter(cat.value)}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="projects-grid">

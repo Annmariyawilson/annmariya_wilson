@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f5f0"/>
+      <stop offset="100%" stop-color="#ece8df"/>
+    </linearGradient>
+    <linearGradient id="cardDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2f4146"/>
+      <stop offset="100%" stop-color="#1e2b2f"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#1d292c" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+  <circle cx="1040" cy="140" r="180" fill="#ddb262" opacity="0.13"/>
+  <circle cx="160" cy="630" r="190" fill="#2f4146" opacity="0.06"/>
+
+  <!-- Browser Frame -->
+  <g filter="url(#shadow)">
+    <rect x="75" y="55" width="1050" height="640" rx="14" fill="#ffffff" stroke="#e2dfd7" stroke-width="1.5"/>
+    <path d="M75 69 C75 61 81 55 89 55 L1111 55 C1119 55 1125 61 1125 69 L1125 103 L75 103 Z" fill="#faf9f6"/>
+    <line x1="75" y1="103" x2="1125" y2="103" stroke="#ece9e1" stroke-width="1"/>
+    <circle cx="105" cy="79" r="6" fill="#e57373"/>
+    <circle cx="127" cy="79" r="6" fill="#ddb262"/>
+    <circle cx="149" cy="79" r="6" fill="#81c784"/>
+    <rect x="380" y="67" width="440" height="24" rx="12" fill="#f1efe9"/>
+    <text x="600" y="83" font-family="Inter, Arial, sans-serif" font-size="11" fill="#6b7a7d" text-anchor="middle">ambition-gilt.vercel.app</text>
+  </g>
+
+  <!-- Navbar -->
+  <text x="120" y="146" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#2f4146">Ambition</text>
+  <text x="520" y="145" font-family="Inter, Arial, sans-serif" font-size="12" fill="#5e6d70">Most Popular</text>
+  <text x="625" y="145" font-family="Inter, Arial, sans-serif" font-size="12" fill="#5e6d70">Testimonials</text>
+  <text x="725" y="145" font-family="Inter, Arial, sans-serif" font-size="12" fill="#5e6d70">Generate Bulk</text>
+  <rect x="895" y="125" width="190" height="34" rx="17" fill="#2f4146"/>
+  <text x="990" y="146" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Generate Free AI Frame</text>
+
+  <!-- Hero Section -->
+  <rect x="120" y="192" width="195" height="28" rx="14" fill="#fdf7ea" stroke="#ddb262" stroke-width="1"/>
+  <text x="217" y="210" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#9a7223" text-anchor="middle">AI-POWERED AMBITION FRAMES</text>
+
+  <text x="120" y="268" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#2f4146">Envision Your Child's</text>
+  <text x="120" y="314" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#ddb262">Future with AI</text>
+  <text x="120" y="352" font-family="Inter, Arial, sans-serif" font-size="14" fill="#5e6d70">Upload a photo and instantly transform into a Doctor,</text>
+  <text x="120" y="373" font-family="Inter, Arial, sans-serif" font-size="14" fill="#5e6d70">Pilot, AI Engineer, Astronaut and more. Free digital frame.</text>
+
+  <rect x="120" y="398" width="215" height="44" rx="22" fill="#ddb262"/>
+  <text x="227" y="425" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Generate Free AI Frame</text>
+
+  <text x="355" y="425" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f4146">Loved by 10,000+ parents</text>
+
+  <!-- How it works bar -->
+  <rect x="120" y="478" width="490" height="170" rx="12" fill="#faf9f6" stroke="#e6e3db"/>
+  <text x="145" y="510" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#ddb262">HOW IT WORKS • UNDER A MINUTE</text>
+  <rect x="145" y="528" width="140" height="98" rx="8" fill="#ffffff" stroke="#e6e3db"/>
+  <text x="160" y="555" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#ddb262">01</text>
+  <text x="160" y="580" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f4146">Upload Photo</text>
+  <text x="160" y="600" font-family="Inter, Arial, sans-serif" font-size="10" fill="#6b7a7d">Any clear portrait</text>
+
+  <rect x="295" y="528" width="140" height="98" rx="8" fill="#ffffff" stroke="#e6e3db"/>
+  <text x="310" y="555" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#ddb262">02</text>
+  <text x="310" y="580" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f4146">Pick Career</text>
+  <text x="310" y="600" font-family="Inter, Arial, sans-serif" font-size="10" fill="#6b7a7d">Doctor, Pilot, AI Eng</text>
+
+  <rect x="445" y="528" width="145" height="98" rx="8" fill="#ffffff" stroke="#e6e3db"/>
+  <text x="460" y="555" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#ddb262">03</text>
+  <text x="460" y="580" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f4146">Download / Print</text>
+  <text x="460" y="600" font-family="Inter, Arial, sans-serif" font-size="10" fill="#6b7a7d">Free HD or framed</text>
+
+  <!-- Right Gallery Showcase: Framed Career Portraits -->
+  <rect x="645" y="192" width="440" height="456" rx="14" fill="url(#cardDark)"/>
+  <text x="675" y="228" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#ddb262">MOST POPULAR AI FRAMES</text>
+
+  <!-- Frame 1: Astronaut -->
+  <rect x="675" y="250" width="180" height="175" rx="10" fill="#ffffff" stroke="#ddb262" stroke-width="3"/>
+  <rect x="690" y="265" width="150" height="110" rx="6" fill="#203136"/>
+  <circle cx="765" cy="305" r="24" fill="#ddb262" opacity="0.25"/>
+  <circle cx="765" cy="305" r="16" fill="#f3dfc0"/>
+  <path d="M735 360 C735 335 795 335 795 360" fill="#e8ecee"/>
+  <text x="765" y="405" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2f4146" text-anchor="middle">Astronaut</text>
+
+  <!-- Frame 2: Doctor -->
+  <rect x="875" y="250" width="180" height="175" rx="10" fill="#ffffff" stroke="#ddb262" stroke-width="3"/>
+  <rect x="890" y="265" width="150" height="110" rx="6" fill="#2b4248"/>
+  <circle cx="965" cy="305" r="16" fill="#f3dfc0"/>
+  <path d="M935 360 C935 335 995 335 995 360" fill="#ffffff"/>
+  <text x="965" y="405" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2f4146" text-anchor="middle">Doctor</text>
+
+  <!-- Frame 3: Pilot -->
+  <rect x="675" y="445" width="180" height="175" rx="10" fill="#ffffff" stroke="#ddb262" stroke-width="3"/>
+  <rect x="690" y="460" width="150" height="110" rx="6" fill="#26383d"/>
+  <circle cx="765" cy="500" r="16" fill="#f3dfc0"/>
+  <path d="M735 555 C735 530 795 530 795 555" fill="#1e2a2e"/>
+  <text x="765" y="600" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2f4146" text-anchor="middle">Pilot</text>
+
+  <!-- Frame 4: AI Engineer -->
+  <rect x="875" y="445" width="180" height="175" rx="10" fill="#ffffff" stroke="#ddb262" stroke-width="3"/>
+  <rect x="890" y="460" width="150" height="110" rx="6" fill="#1d2b2f"/>
+  <circle cx="965" cy="500" r="16" fill="#f3dfc0"/>
+  <path d="M935 555 C935 530 995 530 995 555" fill="#ddb262"/>
+  <text x="965" y="600" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2f4146" text-anchor="middle">AI Engineer</text>
+</svg>

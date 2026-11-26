@@ -1,10 +1,10 @@
 import React from 'react';
-import { Layout, Server, Database, GitBranch, Sparkles, Cpu, Bot } from 'lucide-react';
+import { Layout, Server, Database, GitBranch, Sparkles, Cpu, Bot, CreditCard, Cloud } from 'lucide-react';
 import { technicalSkills } from '../data/portfolioData';
 import SectionHeader from './SectionHeader';
 
 const iconMap = {
-  Layout, Server, Database, GitBranch, Sparkles, Cpu, Bot
+  Layout, Server, Database, GitBranch, Sparkles, Cpu, Bot, CreditCard, Cloud
 };
 
 const Skills = () => {
@@ -13,7 +13,7 @@ const Skills = () => {
       <div className="container">
         <SectionHeader 
           title="Technical Expertise" 
-          subtitle="A comprehensive overview of my technical stack, focusing on modern web technologies, scalable architectures, and clean code practices."
+          subtitle="A comprehensive overview of my technical stack across frontend, backend, databases, AI & automation, cloud deployment, and testing."
           alignment="left"
           tag="Capabilities"
           Icon={Sparkles}

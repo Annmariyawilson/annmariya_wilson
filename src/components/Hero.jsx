@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Sparkles, MapPin, Mail, Code, Database, Layout, Download } from 'lucide-react';
+import { MapPin, Mail, Download, Clock } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
@@ -16,11 +16,20 @@ const Hero = () => {
             </h1>
 
             <p className="editorial-subtitle">
-              I'm <strong>{personalInfo.name}</strong>. I build scalable, high-performance websites and powerful web applications. Focused on clean design, performance, and seamless user experiences.
+              I'm <strong>{personalInfo.name}</strong>, a Full Stack &amp; AI Application Developer with <strong>3 years of experience</strong> building scalable web applications, SaaS platforms, and AI-powered digital experiences.
             </p>
 
+            <div className="hero-availability-row">
+              <span className="hero-meta-pill">
+                <MapPin size={14} /> {personalInfo.location}
+              </span>
+              <span className="hero-meta-pill">
+                <Clock size={14} /> {personalInfo.visaStatus} &bull; {personalInfo.availability}
+              </span>
+            </div>
+
             <div className="editorial-tech-list">
-              Angular &nbsp;&mdash;&nbsp; React &nbsp;&mdash;&nbsp; Next.js &nbsp;&mdash;&nbsp; Node.js &nbsp;&mdash;&nbsp; Express &nbsp;&mdash;&nbsp; MongoDB
+              React &nbsp;&mdash;&nbsp; Next.js &nbsp;&mdash;&nbsp; Angular &nbsp;&mdash;&nbsp; Node.js &nbsp;&mdash;&nbsp; Express &nbsp;&mdash;&nbsp; MongoDB &nbsp;&mdash;&nbsp; PostgreSQL &nbsp;&mdash;&nbsp; Supabase &nbsp;&mdash;&nbsp; LLMs &amp; RAG
             </div>
 
             <div className="editorial-actions">
@@ -29,13 +38,13 @@ const Hero = () => {
               </a>
 
               <div className="editorial-social-links">
-                <a href={personalInfo.github} target="_blank" rel="noreferrer" className="hero-social-btn">
+                <a href={personalInfo.github} target="_blank" rel="noreferrer" className="hero-social-btn" aria-label="GitHub">
                   <GitHubIcon size={20} />
                 </a>
-                <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="hero-social-btn">
+                <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="hero-social-btn" aria-label="LinkedIn">
                   <LinkedInIcon size={20} />
                 </a>
-                <a href={`mailto:${personalInfo.email}`} className="hero-social-btn">
+                <a href={`mailto:${personalInfo.email}`} className="hero-social-btn" aria-label="Email">
                   <Mail size={20} />
                 </a>
               </div>
