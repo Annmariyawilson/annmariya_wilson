@@ -1,12 +1,29 @@
-import React, { useState } from 'react';
-import { ExternalLink, Info, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ExternalLink, Info, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 import SectionHeader from './SectionHeader';
 
+const getInitialVisibleCount = () => {
+  if (typeof window === 'undefined') return 9;
+  if (window.innerWidth < 768) return 3;   // 1 col × 3 rows
+  if (window.innerWidth < 1148) return 6;  // 2 cols × 3 rows
+  return 9;                                // 3 cols × 3 rows
+};
+
 const Projects = () => {
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+  const [initialCount, setInitialCount] = useState(getInitialVisibleCount);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setInitialCount(getInitialVisibleCount());
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const categories = [
     { label: 'All Projects', value: 'all' },
@@ -41,6 +58,14 @@ const Projects = () => {
     return true;
   });
 
+  const hasMoreProjects = filteredProjects.length > initialCount;
+  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, initialCount);
+
+  const handleFilterChange = (value) => {
+    setFilter(value);
+    setShowAll(false);
+  };
+
   return (
     <section className="section" id="projects">
       <div className="container">
@@ -61,7 +86,7 @@ const Projects = () => {
                 key={cat.value}
                 type="button"
                 className={`filter-btn ${filter === cat.value ? 'active' : ''}`}
-                onClick={() => setFilter(cat.value)}
+                onClick={() => handleFilterChange(cat.value)}
               >
                 {cat.label}
               </button>
@@ -70,7 +95,7 @@ const Projects = () => {
         </div>
 
         <div className="projects-grid">
-          {filteredProjects.map((project) => (
+          {visibleProjects.map((project) => (
             <article key={project.id} className="project-card fade-up">
               <div className="project-img-wrap" onClick={() => setSelectedProject(project)} style={{ cursor: 'pointer' }}>
                 {project.image ? (
@@ -125,6 +150,28 @@ const Projects = () => {
             </article>
           ))}
         </div>
+
+        {hasMoreProjects && (
+          <div className="projects-view-more-wrap fade-up">
+            <button
+              type="button"
+              className="btn btn-sage projects-view-more-btn"
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              {showAll ? (
+                <>
+                  <span>Show Less</span>
+                  <ChevronUp size={18} />
+                </>
+              ) : (
+                <>
+                  <span>View More Projects ({filteredProjects.length - visibleProjects.length})</span>
+                  <ChevronDown size={18} />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />

@@ -1007,6 +1007,16 @@ h1, h2, h3, h4, h5, h6, .serif-heading {
   gap: 2rem;
 }
 
+.projects-view-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.projects-view-more-btn {
+  min-width: 240px;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -1450,6 +1460,8 @@ h1, h2, h3, h4, h5, h6, .serif-heading {
   .ai-project-title { font-size: 1.4rem; }
   
   .projects-grid, .skills-grid, .stats-strip-container { grid-template-columns: 1fr; }
+  .projects-view-more-wrap { margin-top: 2rem; }
+  .projects-view-more-btn { width: 100%; max-width: 100%; padding: 0.95rem 1.5rem; }
   .contact-layout-box { display: flex; flex-direction: column; }
   .contact-form-side { order: 2; border-right: none; border-top: 1px solid var(--text-primary); padding: 2.5rem; }
   .contact-info-side { order: 1; padding: 2.5rem; }
