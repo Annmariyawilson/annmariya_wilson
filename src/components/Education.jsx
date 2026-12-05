@@ -1,9 +1,22 @@
-import React from 'react';
-import { Sparkles, ExternalLink } from 'lucide-react';
-import { education, certifications } from '../data/portfolioData';
+import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Sparkles, ExternalLink, ChevronLeft, ChevronRight, Award, X } from 'lucide-react';
+import { education, certifications, badgesAndCertificates } from '../data/portfolioData';
 import SectionHeader from './SectionHeader';
 
 const Education = () => {
+  const carouselRef = useRef(null);
+  const [activeCredential, setActiveCredential] = useState(null);
+
+  const scrollCarousel = (direction) => {
+    if (!carouselRef.current) return;
+    const step = 230;
+    carouselRef.current.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <>
       <section className="section" id="education">
@@ -43,6 +56,72 @@ const Education = () => {
           </div>
         </div>
       </section>
+
+      {badgesAndCertificates && badgesAndCertificates.length > 0 && (
+        <section className="section" id="badges-certificates" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <div className="badges-carousel-header fade-up">
+              <div className="badges-title-group">
+                <Award size={20} color="var(--accent-primary)" />
+                <h3 className="badges-section-heading">Badges &amp; Certificates</h3>
+              </div>
+
+              <div className="badges-nav-controls">
+                <button
+                  type="button"
+                  className="carousel-nav-btn"
+                  onClick={() => scrollCarousel('prev')}
+                  aria-label="Previous badges and certificates"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  className="carousel-nav-btn"
+                  onClick={() => scrollCarousel('next')}
+                  aria-label="Next badges and certificates"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            </div>
+
+            <div className="badges-carousel-track fade-up" ref={carouselRef}>
+              {badgesAndCertificates.map((item) => (
+                <article
+                  key={item.id}
+                  className="badge-cert-card"
+                  onClick={() => setActiveCredential(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveCredential(item);
+                    }
+                  }}
+                >
+                  <div className="badge-cert-img-wrap">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="badge-cert-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="badge-cert-body">
+                    <span className="badge-cert-type">
+                      {item.type}{item.year ? ` • ${item.year}` : ''}
+                    </span>
+                    <h4 className="badge-cert-title">{item.title}</h4>
+                    <p className="badge-cert-issuer">{item.issuer}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {certifications && certifications.length > 0 && (
         <section className="section" id="certifications" style={{ paddingTop: 0 }}>
@@ -96,6 +175,44 @@ const Education = () => {
             </div>
           </div>
         </section>
+      )}
+
+      {activeCredential && createPortal(
+        <div
+          className="modal-backdrop open"
+          onClick={() => setActiveCredential(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="badge-modal-wrapper"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setActiveCredential(null)}
+              aria-label="Close credential preview"
+            >
+              <X size={20} />
+            </button>
+            <div className="badge-modal-img-wrap">
+              <img
+                src={activeCredential.image}
+                alt={activeCredential.title}
+                className="badge-modal-img"
+              />
+            </div>
+            <div className="badge-modal-meta">
+              <span className="badge-cert-type">
+                {activeCredential.type}{activeCredential.year ? ` • ${activeCredential.year}` : ''}
+              </span>
+              <h4 className="badge-modal-title">{activeCredential.title}</h4>
+              <p className="badge-modal-issuer">{activeCredential.issuer}</p>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
     </>
   );

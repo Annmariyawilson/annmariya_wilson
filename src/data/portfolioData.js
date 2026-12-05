@@ -658,3 +658,21 @@ export const education = [
 ];
 
 export const certifications = [];
+
+export const badgesAndCertificates = [
+  {
+    id: "openai-ai-foundations",
+    title: "AI Foundations",
+    issuer: "OpenAI Academy",
+    type: "Badge",
+    image: "/assets/education/ai-foundations.png"
+  },
+  {
+    id: "st-judes-class-topper",
+    title: "BCA Class Topper Award",
+    issuer: "St Jude's Arts & Science College",
+    type: "Certificate",
+    year: "2024",
+    image: "/assets/education/excellence_award.jpg"
+  }
+];
