@@ -661,6 +661,22 @@ export const certifications = [];
 
 export const badgesAndCertificates = [
   {
+    id: "databricks-genai-fundamentals-cert",
+    title: "Databricks Accredited Generative AI Fundamentals",
+    issuer: "Databricks Academy",
+    type: "Certificate",
+    year: "2026",
+    image: "/assets/education/generative-ai-fundamentals.jpg"
+  },
+  {
+    id: "databricks-genai-fundamentals-badge",
+    title: "Generative AI Fundamentals",
+    issuer: "Databricks Academy",
+    type: "Badge",
+    year: "2026",
+    image: "/assets/education/generative-ai-badge.png"
+  },
+  {
     id: "openai-ai-foundations",
     title: "AI Foundations",
     issuer: "OpenAI Academy",
