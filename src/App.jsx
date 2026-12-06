@@ -7,6 +7,7 @@ import StatsStrip from './components/StatsStrip';
 const Projects = lazy(() => import('./components/Projects'));
 const Skills = lazy(() => import('./components/Skills'));
 const Experience = lazy(() => import('./components/Experience'));
+const BadgesCertificates = lazy(() => import('./components/BadgesCertificates'));
 const Contact = lazy(() => import('./components/Contact'));
 const Education = lazy(() => import('./components/Education'));
 
@@ -67,6 +68,7 @@ function App() {
         <Suspense fallback={<div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-primary)' }}>Loading...</div>}>
           <Projects />
           <Experience />
+          <BadgesCertificates />
           <Skills />
           <Education />
           <Contact />

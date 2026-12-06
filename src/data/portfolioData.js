@@ -661,6 +661,14 @@ export const certifications = [];
 
 export const badgesAndCertificates = [
   {
+    id: "kaggle-python",
+    title: "Python",
+    issuer: "Kaggle",
+    type: "Certificate",
+    year: "2026",
+    image: "/assets/education/Annmariya Wilson - Python.png"
+  },
+  {
     id: "databricks-genai-fundamentals-cert",
     title: "Databricks Accredited Generative AI Fundamentals",
     issuer: "Databricks Academy",
