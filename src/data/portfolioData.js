@@ -668,6 +668,27 @@ export const badgesAndCertificates = [
     image: "/assets/education/ai-foundations.png"
   },
   {
+    id: "google-cloud-intro-generative-ai",
+    title: "Introduction to Generative AI",
+    issuer: "Google Cloud",
+    type: "Badge",
+    image: "/assets/education/google-cloud-intro-generative-ai.png"
+  },
+  {
+    id: "google-cloud-intro-llms",
+    title: "Introduction to Large Language Models",
+    issuer: "Google Cloud",
+    type: "Badge",
+    image: "/assets/education/google-cloud-intro-llms.png"
+  },
+  {
+    id: "ibm-introduction-to-llms",
+    title: "Introduction to Large Language Models",
+    issuer: "IBM SkillsBuild",
+    type: "Badge",
+    image: "/assets/education/ibm-introduction-to-llms.png"
+  },
+  {
     id: "st-judes-class-topper",
     title: "BCA Class Topper Award",
     issuer: "St Jude's Arts & Science College",
